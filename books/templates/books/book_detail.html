@@ -1,0 +1,30 @@
+
+{% extends 'books/base.html' %}
+
+{% block content %}
+
+<h2>Book Details</h2>
+
+<p><strong>Title:</strong> {{ book.title }}</p>
+<p><strong>Author:</strong> {{ book.author }}</p>
+<p><strong>ISBN:</strong> {{ book.isbn }}</p>
+<p><strong>Genre:</strong> {{ book.genre }}</p>
+<p><strong>Published Year:</strong> {{ book.published_year }}</p>
+<p><strong>Number of Copies:</strong> {{ book.number_of_copies }}</p>
+
+<p>
+    <strong>Availability:</strong>
+    {% if book.availability_status %}
+        <span class="available">Available</span>
+    {% else %}
+        <span class="unavailable">Not Available</span>
+    {% endif %}
+</p>
+
+<p><strong>Description:</strong> {{ book.description }}</p>
+<p><strong>Created At:</strong> {{ book.created_at }}</p>
+<p><strong>Updated At:</strong> {{ book.updated_at }}</p>
+
+<a href="{% url 'book_list' %}">Back to Book List</a>
+
+{% endblock %}
